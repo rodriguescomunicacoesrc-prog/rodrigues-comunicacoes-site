@@ -614,6 +614,39 @@ html.anim-done .mt-line,html.anim-done .mt-mid,html.anim-done .brand-top,html.an
   .ig-open{font-size:.72rem;gap:5px;white-space:nowrap}
   .ig-open svg{width:15px;height:15px}
 }
+
+/* ===== abertura invertida: lobo grande em cima, atrás; logo na frente, mais embaixo =====
+   quadro preto alto/crescido para baixo: cabe o lobo grande atrás e a logo
+   no tamanho de sempre na frente, sem um tampar o outro; botões abaixo da logo */
+.brand-top{display:block;padding:360px 28px 34px;background:radial-gradient(720px 460px at 50% 0%,rgba(242,183,5,.18),transparent 62%),#0b0c0e}
+.brand-wolf-big{position:absolute;top:0;left:50%;transform:translateX(-50%);width:auto;height:640px;max-width:none;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(180deg,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(180deg,#000 88%,transparent);mask-composite:intersect}
+.brand-top::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(11,12,14,.72),transparent 26%,transparent 74%,rgba(11,12,14,.72)),linear-gradient(180deg,transparent 62%,rgba(11,12,14,.85) 97%)}
+.brand-top::after{z-index:5}
+.brand-logo{position:relative;z-index:2;width:min(400px,74%);min-width:0;margin:0 auto;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.65),0 0 0 1px rgba(255,210,63,.4),0 0 44px rgba(242,183,5,.22)}
+.brand-logo img{border-radius:18px}
+.brand-actions{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px}
+.brand-actions .btn{flex:0 1 auto}
+/* título dentro do quadro preto: branco/prata + dourado da logo, mesma animação */
+.brand-top .hero-head{position:relative;z-index:3;margin-top:36px}
+.brand-top .hero-head .eyebrow{color:#eef0f3}
+.brand-top .title-stage::before{border-top-color:rgba(238,240,243,.6);border-left-color:rgba(238,240,243,.6)}
+.brand-top .mt-dark{background-image:linear-gradient(180deg,#ffffff 0%,#eef0f3 34%,#c3c9d1 49%,#ffffff 52%,#aeb5bf 74%,#e8ebef 100%)}
+.brand-top .mt-mid em{color:#ffffff}
+/* sem o lobo duplicado abaixo do título: texto centralizado */
+.hero-grid{grid-template-columns:1fr;text-align:center}
+.hero-grid>div:first-child{max-width:780px;margin-inline:auto}
+.hero p.sub{margin-inline:auto}
+.hero-cta,.hero-meta{justify-content:center}
+@media(max-width:600px){
+  .brand-top{padding:238px 16px 24px}
+  .brand-wolf-big{top:0;right:auto;bottom:auto;left:50%;transform:translateX(-50%);width:auto;height:428px;object-fit:fill}
+  .brand-logo{width:min(272px,80%)}
+  .brand-actions{gap:10px;margin-top:16px}
+  .brand-actions .btn{flex:1 1 140px;padding:12px 8px;font-size:.86rem;white-space:nowrap}
+  .brand-top .hero-head{margin-top:28px}
+  .brand-top .mt-line{font-size:clamp(1.9rem,10vw,3rem)}
+  .brand-top .mt-mid em{font-size:clamp(1.02rem,5vw,1.35rem)}
+}
 </style>
 <noscript><style>.mt-line,.mt-mid,.brand-top,.wolf,.hero-head>*,.hero-grid>div:first-child>*{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}section::before{transform:scaleX(1)}</style></noscript>
 </head>
@@ -626,18 +659,19 @@ html.anim-done .mt-line,html.anim-done .mt-mid,html.anim-done .brand-top,html.an
 <div class="hero-shell" id="topo">
   <header class="hero">
     <div class="brand-top">
+      <img class="brand-wolf-big" src="assets/lobo-oficial.jpg" alt="Lobo oficial da Rodrigues Comunicações, de braços cruzados com a camiseta da agência">
       <a class="brand-logo" href="#topo" aria-label="Rodrigues Comunicações — voltar ao início">
         <img src="assets/logo-oficial.jpg" alt="Logo oficial da Rodrigues Comunicações">
       </a>
-      <img class="brand-wolf" src="assets/lobo-oficial.jpg" alt="Lobo oficial da Rodrigues Comunicações, de braços cruzados com a camiseta da agência">
-      <a class="btn" href="https://wa.me/5533999660031">Falar no WhatsApp</a>
-      <a class="btn ghost" href="https://www.instagram.com/rodrigues_comunicacoes/" aria-label="Abrir o Instagram da Rodrigues Comunicações, @rodrigues_comunicacoes"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg>Instagram</a>
-    </div>
-
-    <div class="hero-head">
-      <p class="eyebrow">Agência de presença digital · Atendimento online</p>
-      <div class="title-stage" id="titleStage">
-        <h1 class="mega-title" id="heroTitle" aria-label="Marketing que faz sua empresa ser lembrada."><span class="mt-line mt-dark" aria-hidden="true">Marketing</span><span class="mt-mid" aria-hidden="true"><i></i><em>que faz sua empresa ser</em><i></i></span><span class="mt-line mt-gold" aria-hidden="true">lembrada<span class="mt-dot">.</span></span></h1>
+      <div class="brand-actions">
+        <a class="btn" href="https://wa.me/5533999660031">Falar no WhatsApp</a>
+        <a class="btn ghost" href="https://www.instagram.com/rodrigues_comunicacoes/" aria-label="Abrir o Instagram da Rodrigues Comunicações, @rodrigues_comunicacoes"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg>Instagram</a>
+      </div>
+      <div class="hero-head">
+        <p class="eyebrow">Agência de presença digital · Atendimento online</p>
+        <div class="title-stage" id="titleStage">
+          <h1 class="mega-title" id="heroTitle" aria-label="Marketing que faz sua empresa ser lembrada."><span class="mt-line mt-dark" aria-hidden="true">Marketing</span><span class="mt-mid" aria-hidden="true"><i></i><em>que faz sua empresa ser</em><i></i></span><span class="mt-line mt-gold" aria-hidden="true">lembrada<span class="mt-dot">.</span></span></h1>
+        </div>
       </div>
     </div>
 
@@ -654,9 +688,6 @@ html.anim-done .mt-line,html.anim-done .mt-mid,html.anim-done .brand-top,html.an
           <span>Cultura de <b>matilha</b></span>
           <span>Fundador e CEO: <b>Edson Rodrigues de Jesus</b></span>
         </div>
-      </div>
-      <div class="wolf" data-parallax="0.06">
-        <img src="assets/lobo.png" alt="Lobo da Rodrigues Comunicações em preto e branco">
       </div>
     </div>
   </header>
